@@ -36,7 +36,7 @@ def main():
  def key(r):return hashlib.sha256(f"{r['symbol']}|{r['at']}|{r['state']}".encode()).hexdigest()
  for r in sorted(rows,key=key):
   k=cls(r)
-  if r['symbol'] in used or r['symbol'] in {'AVGO','MA'} or len(pick.get(k,[]))>=2:continue
+  if r['symbol'] in used or len(pick.get(k,[]))>=2:continue
   pick.setdefault(k,[]).append(r);used.add(r['symbol'])
  samples=[r for k in sorted(pick) for r in pick[k]]
  lookup=collections.defaultdict(list)
